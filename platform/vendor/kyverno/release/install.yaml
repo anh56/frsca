@@ -48840,7 +48840,7 @@ metadata:
     app.kubernetes.io/part-of: kyverno
     app.kubernetes.io/version: v1.12.5
 spec:
-  replicas: 
+  replicas:
   revisionHistoryLimit: 10
   strategy:
     rollingUpdate:
@@ -48946,7 +48946,7 @@ spec:
             - --protectManagedResources=false
             - --allowInsecureRegistry=false
             - --registryCredentialHelpers=default,google,amazon,azure,github
-            
+
           resources:
             limits:
               memory: 384Mi
@@ -48970,7 +48970,7 @@ spec:
           - containerPort: 8000
             name: metrics-port
             protocol: TCP
-          
+
           env:
           - name: INIT_CONFIG
             value: kyverno
@@ -49038,7 +49038,7 @@ metadata:
     app.kubernetes.io/part-of: kyverno
     app.kubernetes.io/version: v1.12.5
 spec:
-  replicas: 
+  replicas:
   revisionHistoryLimit: 10
   strategy:
     rollingUpdate:
@@ -49083,7 +49083,7 @@ spec:
           - containerPort: 8000
             name: metrics
             protocol: TCP
-          
+
           args:
             - --disableMetrics=false
             - --otelConfig=prometheus
@@ -49095,7 +49095,7 @@ spec:
             - --v=2
             - --omitEvents=PolicyApplied,PolicySkipped
             - --enablePolicyException=true
-            
+
           env:
           - name: KYVERNO_SERVICEACCOUNT_NAME
             value: kyverno-background-controller
@@ -49141,7 +49141,7 @@ metadata:
     app.kubernetes.io/part-of: kyverno
     app.kubernetes.io/version: v1.12.5
 spec:
-  replicas: 
+  replicas:
   revisionHistoryLimit: 10
   strategy:
     rollingUpdate:
@@ -49186,7 +49186,7 @@ spec:
           - containerPort: 8000
             name: metrics
             protocol: TCP
-          
+
           args:
             - --caSecretName=kyverno-cleanup-controller.kyverno.svc.kyverno-tls-ca
             - --tlsSecretName=kyverno-cleanup-controller.kyverno.svc.kyverno-tls-pair
@@ -49203,7 +49203,7 @@ spec:
             - --v=2
             - --protectManagedResources=false
             - --ttlReconciliationInterval=1m
-            
+
           env:
           - name: KYVERNO_DEPLOYMENT
             value: kyverno-cleanup-controller
@@ -49279,7 +49279,7 @@ metadata:
     app.kubernetes.io/part-of: kyverno
     app.kubernetes.io/version: v1.12.5
 spec:
-  replicas: 
+  replicas:
   revisionHistoryLimit: 10
   strategy:
     rollingUpdate:
@@ -49324,7 +49324,7 @@ spec:
           - containerPort: 8000
             name: metrics
             protocol: TCP
-          
+
           args:
             - --disableMetrics=false
             - --otelConfig=prometheus
@@ -49347,7 +49347,7 @@ spec:
             - --reportsChunkSize=0
             - --allowInsecureRegistry=false
             - --registryCredentialHelpers=default,google,amazon,azure,github
-            
+
           env:
           - name: KYVERNO_SERVICEACCOUNT_NAME
             value: kyverno-reports-controller
@@ -49414,8 +49414,8 @@ spec:
           serviceAccountName: kyverno-cleanup-jobs
           containers:
           - name: cleanup
-            image: "bitnami/kubectl:1.28.5"
-            imagePullPolicy: 
+            image: "bitnami/kubectl:latest"
+            imagePullPolicy:
             command:
             - /bin/bash
             - -c
@@ -49464,8 +49464,9 @@ spec:
           serviceAccountName: kyverno-cleanup-jobs
           containers:
           - name: cleanup
-            image: "bitnami/kubectl:1.28.5"
-            imagePullPolicy: 
+#            image: "bitnami/kubectl:1.28.5"
+            image: "bitnami/kubectl:latest"
+            imagePullPolicy:
             command:
             - /bin/bash
             - -c
@@ -49514,8 +49515,9 @@ spec:
           serviceAccountName: kyverno-cleanup-jobs
           containers:
           - name: cleanup
-            image: "bitnami/kubectl:1.28.5"
-            imagePullPolicy: 
+#            image: "bitnami/kubectl:1.28.5"
+            image: "bitnami/kubectl:latest"
+            imagePullPolicy:
             command:
             - /bin/bash
             - -c
@@ -49564,8 +49566,9 @@ spec:
           serviceAccountName: kyverno-cleanup-jobs
           containers:
           - name: cleanup
-            image: "bitnami/kubectl:1.28.5"
-            imagePullPolicy: 
+#            image: "bitnami/kubectl:1.28.5"
+            image: "bitnami/kubectl:latest"
+            imagePullPolicy:
             command:
             - /bin/bash
             - -c
@@ -49614,8 +49617,9 @@ spec:
           serviceAccountName: kyverno-cleanup-jobs
           containers:
           - name: cleanup
-            image: "bitnami/kubectl:1.28.5"
-            imagePullPolicy: 
+#            image: "bitnami/kubectl:1.28.5"
+            image: "bitnami/kubectl:latest"
+            imagePullPolicy:
             command:
             - /bin/bash
             - -c

@@ -389,7 +389,7 @@ initContainers: []
 # Array mode
 # initContainers:
 #   - name: do-something
-#     image: bitnami/kubectl:1.22
+#     image: bitnami/kubectl:latest
 #     command: ['kubectl', 'version']
 
 # String mode
